@@ -346,3 +346,30 @@ Browser
 # important links
 
 - https://react.dev/reference/rules/rules-of-hooks
+
+# Controlled vs uncontrolled component
+- const UpdateNonPrimitiveData = () => {
+      const [person, setPerson] = useState({name: 'Appu', age:30,city:'Delhi'}); 
+      const ref = useRef("");  
+
+      /*
+        If your input is managed by React state, then it is called a controlled component, 
+        and if your input is not managed by React state, then it is called an uncontrolled component.
+         Here we are using an uncontrolled component because we are not managing the input value. Instead of 
+          React state instead, we are using a ref to get the value from the input field.
+      */
+
+      function handleClick() {
+        setPerson({...person, name:ref.current.value});
+      }
+
+      return (
+        <>
+          <button onClick={handleClick}>Change Name</button>
+          <input ref={ref} type="text" />
+          <span>Name: {person.name}</span>
+        </>
+      )
+}
+export default UpdateNonPrimitiveData;
+
