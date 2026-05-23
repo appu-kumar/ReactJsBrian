@@ -348,7 +348,7 @@ Browser
 - https://react.dev/reference/rules/rules-of-hooks
 
 # Controlled vs uncontrolled component
-- const UpdateNonPrimitiveData = () => {
+const UpdateNonPrimitiveData = () => {
       const [person, setPerson] = useState({name: 'Appu', age:30,city:'Delhi'}); 
       const ref = useRef("");  
 
